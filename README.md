@@ -1,5 +1,10 @@
 # CS601 Term Project - Oussama Hamani
 
+## Live Deployment
+
+- **Frontend (production):** <https://cs-602-termproject.netlify.app/>
+- **Backend API (production):** <https://601-production.up.railway.app/api/scores>
+
 A personal portfolio I built with React and Vite. I'm a software engineer at Philips and a master's student at Boston University. The ten pages share my background, work, projects, skills, interests, and a 10-Second Challenge game.
 
 ## How to Run
