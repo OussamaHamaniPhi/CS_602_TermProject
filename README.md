@@ -24,8 +24,10 @@ The game connects to my hosted backend on Railway, so you do not need to run a s
 - `src/index.css` and `src/App.css` - responsive page styles
 - `public/` - photos, SVG icons, and my downloadable résumé
 - `backend/` - Express and MongoDB leaderboard API
-- `vite.config.js` and `vercel.json` - Vite setup and Vercel page routing
-- `dist/` - production build
+- `public/_redirects` - Netlify rule that serves `index.html` for every page URL, so refreshing or opening a direct link works
+- `vite.config.js` - Vite setup
+- `vercel.json` - page routing if the site is hosted on Vercel instead
+- `dist/` - production build created by `npm run build`
 
 ## How It Works
 
@@ -36,13 +38,19 @@ The game connects to my hosted backend on Railway, so you do not need to run a s
 5. CSS Grid and Flexbox adjust the layout for desktop and mobile screens.
 6. If JavaScript is turned off, `index.html` still shows a short introduction with links to my résumé, email, GitHub, and LinkedIn.
 
-Images use local paths such as `/images/gallery/chefchaouen.jpg` and are resized so pages load quickly. For Vercel hosting, use `npm run build` with `dist` as the output folder; `vercel.json` handles page URLs.
+Images use local paths such as `/images/gallery/chefchaouen.jpg` and are resized so pages load quickly.
+
+## Deployment
+
+The frontend is hosted on Netlify with `npm run build` as the build command and `dist` as the publish folder. Because React Router handles page URLs in the browser, `public/_redirects` tells Netlify to serve `index.html` for every path. Without it, refreshing a page such as `/projects` shows Netlify's "Page not found" error.
+
+The backend in `backend/` is hosted separately on Railway and connects to MongoDB Atlas.
 
 ## Game and Backend
 
 Click Start, estimate ten seconds while the timer stays hidden, then click Stop. The game shows how early or late you were. Enter a nickname to submit your attempt; the leaderboard shows the ten closest times. I used TypeScript and `performance.now()` to measure each attempt.
 
-I used [Railway](https://railway.com/) because it provides an easy way to deploy projects. My Express backend handles requests to load and save scores through `/api/scores`. It validates submissions and calculates each time's difference from ten seconds.
+I used [Railway](https://railway.com/) because it provides an easy way to deploy projects. My Express backend handles requests to load and save scores through `/api/scores`. It rounds each submitted time to three decimal places and calculates each time's difference from ten seconds.
 
 The game uses Fetch to call `https://601-production.up.railway.app/api/scores` directly. My Railway backend allows browser requests from any origin with CORS.
 
@@ -55,7 +63,7 @@ I chose MongoDB, a NoSQL database, because each game attempt fits into a simple 
 - Cosmic Terror cover: [my project repository](https://github.com/Oussamahamani/cosmic-terror/blob/main/pictures/start.jpg)
 - Project setup and routing: [Vite](https://vite.dev/) and [React Router](https://reactrouter.com/7.18.7/start/declarative/routing)
 - Game and contact references: [MDN performance.now()](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now), [email links](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#linking_to_an_email_address), [Express](https://expressjs.com/en/starter/hello-world/), and [Mongoose](https://mongoosejs.com/docs/connections.html)
-- Page routing: [Vercel rewrites](https://vercel.com/docs/routing/rewrites)
+- Page routing: [Netlify redirects and rewrites](https://docs.netlify.com/routing/redirects/rewrites-proxies/#history-pushstate-and-single-page-apps) and [Vercel rewrites](https://vercel.com/docs/routing/rewrites)
 - Cross-origin requests: [MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 - SVG icons and favicon: [Lucide repository](https://github.com/lucide-icons/lucide/tree/main/icons), with strokes changed to blue. The [license](https://github.com/lucide-icons/lucide/blob/main/LICENSE) is included in `public/icons/LICENSE`.
 - Box shadow: <https://box-shadow.art/generator/>
@@ -81,4 +89,3 @@ Star Wars images are from StarWars.com / Lucasfilm:
 - [BB-8](https://www.starwars.com/databank/bb-8)
 - [Millennium Falcon](https://www.starwars.com/databank/millennium-falcon)
 - [Stormtroopers](https://www.starwars.com/databank/stormtroopers)
-# CS_602_TermProject
